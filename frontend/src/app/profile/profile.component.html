@@ -1,0 +1,39 @@
+<section class="profile-page" aria-labelledby="profile-title">
+  <div class="page-heading">
+    <span class="page-heading-icon"><app-icon name="user" [size]="25"></app-icon></span>
+    <div>
+      <p class="eyebrow">Compte personnel</p>
+      <h1 id="profile-title">Mon profil</h1>
+      <p>Gérez vos informations publiques et consultez les détails de votre compte.</p>
+    </div>
+  </div>
+
+  <p *ngIf="loading" class="state"><app-icon name="clock" [size]="17"></app-icon> Chargement du profil…</p>
+  <p *ngIf="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
+
+  <div *ngIf="user && !loading" class="profile-grid">
+    <form class="profile-card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="card-title">
+        <span class="card-icon"><app-icon name="user"></app-icon></span>
+        <div><h2>Informations personnelles</h2><p>Modifiez le prénom et le nom associés à votre compte.</p></div>
+      </div>
+      <div class="field"><label for="firstName">Prénom</label><input id="firstName" formControlName="firstName" autocomplete="given-name" /><p *ngIf="form.controls.firstName.touched && form.controls.firstName.invalid">Le prénom est requis.</p></div>
+      <div class="field"><label for="lastName">Nom</label><input id="lastName" formControlName="lastName" autocomplete="family-name" /><p *ngIf="form.controls.lastName.touched && form.controls.lastName.invalid">Le nom est requis.</p></div>
+      <p *ngIf="successMessage" class="success" role="status">{{ successMessage }}</p>
+      <button type="submit" [disabled]="saving"><app-icon name="shield" [size]="17"></app-icon>{{ saving ? 'Enregistrement…' : 'Enregistrer les modifications' }}</button>
+    </form>
+
+    <aside class="profile-card readonly" aria-label="Informations du compte">
+      <div class="card-title">
+        <span class="card-icon"><app-icon name="book"></app-icon></span>
+        <div><h2>Compte</h2><p>Informations de votre espace.</p></div>
+      </div>
+      <dl>
+        <div><dt>Email</dt><dd>{{ user.email }}</dd></div>
+        <div><dt>Rôle</dt><dd><span class="role-pill"><app-icon name="shield" [size]="14"></app-icon>{{ user.role === 'ADMIN' ? 'Administrateur' : 'Utilisateur' }}</span></dd></div>
+        <div><dt>Créé le</dt><dd>{{ user.createdAt | date:'dd/MM/yyyy' }}</dd></div>
+        <div><dt>Dernière connexion</dt><dd>{{ user.lastLoginAt ? (user.lastLoginAt | date:'dd/MM/yyyy HH:mm') : 'Non disponible' }}</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>

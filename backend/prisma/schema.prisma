@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma/postgres"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+}
+
+enum AuditAction {
+  LOGIN
+  LOGOUT
+  CREATE_CONVERSATION
+  SEND_MESSAGE
+  DELETE_CONVERSATION
+  ADMIN_DISABLE_USER
+  ADMIN_ENABLE_USER
+}
+
+model User {
+  id            String         @id @default(uuid()) @db.Uuid
+  firstName     String
+  lastName      String
+  email         String         @unique
+  passwordHash  String
+  role          UserRole       @default(USER)
+  isActive      Boolean        @default(true)
+  createdAt     DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime       @updatedAt @db.Timestamptz(3)
+  lastLoginAt   DateTime?      @db.Timestamptz(3)
+  conversations Conversation[]
+  auditLogs     AuditLog[]
+}
+
+model Conversation {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  title     String?
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  Message[]
+
+  @@index([userId])
+}
+
+model Message {
+  id             String         @id @default(uuid()) @db.Uuid
+  conversationId String         @db.Uuid
+  role           MessageRole
+  content        String         @db.Text
+  createdAt      DateTime       @default(now()) @db.Timestamptz(3)
+  conversation   Conversation   @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  searchResults  SearchResult[]
+  citations      Citation[]
+
+  @@index([conversationId])
+}
+
+model SearchResult {
+  id             String     @id @default(uuid()) @db.Uuid
+  messageId      String     @db.Uuid
+  query          String     @db.Text
+  title          String     @db.Text
+  url            String     @db.Text
+  snippet        String?    @db.Text
+  sourceName     String?
+  publishedAt    DateTime?  @db.Timestamptz(3)
+  relevanceScore Float?
+  createdAt      DateTime   @default(now()) @db.Timestamptz(3)
+  message        Message    @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  citations      Citation[]
+
+  @@index([messageId])
+}
+
+model Citation {
+  id             String        @id @default(uuid()) @db.Uuid
+  messageId      String        @db.Uuid
+  searchResultId String?       @db.Uuid
+  title          String        @db.Text
+  url            String        @db.Text
+  sourceName     String?
+  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
+  message        Message       @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  searchResult   SearchResult? @relation(fields: [searchResultId], references: [id], onDelete: SetNull)
+
+  @@index([messageId])
+}
+
+model AuditLog {
+  id        String      @id @default(uuid()) @db.Uuid
+  userId    String?     @db.Uuid
+  action    AuditAction
+  entity    String?
+  entityId  String?
+  ipAddress String?
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+  user      User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([createdAt])
+}

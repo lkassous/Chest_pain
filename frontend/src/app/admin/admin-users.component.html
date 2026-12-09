@@ -1,0 +1,24 @@
+<section class="admin-page" aria-labelledby="users-title">
+  <div class="page-heading">
+    <span class="page-heading-icon"><app-icon name="users" [size]="25"></app-icon></span>
+    <div><p class="eyebrow">Administration</p><h1 id="users-title">Utilisateurs</h1><p>Consultez les comptes et gérez leur accès.</p></div>
+  </div>
+  <p *ngIf="loading" class="state"><app-icon name="clock" [size]="17"></app-icon> Chargement des utilisateurs…</p>
+  <p *ngIf="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
+  <div *ngIf="!loading" class="table-wrap">
+    <table>
+      <thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Statut</th><th>Créé le</th><th>Dernière connexion</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td data-label="Nom"><span class="table-person"><span class="table-avatar">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</span>{{ user.firstName }} {{ user.lastName }}</span></td>
+          <td data-label="Email">{{ user.email }}</td>
+          <td data-label="Rôle"><span class="role-pill"><app-icon [name]="user.role === 'ADMIN' ? 'shield' : 'user'" [size]="14"></app-icon>{{ user.role === 'ADMIN' ? 'Administrateur' : 'Utilisateur' }}</span></td>
+          <td data-label="Statut"><span [class.inactive]="!user.isActive" class="status"><span class="status-dot"></span>{{ user.isActive ? 'Actif' : 'Inactif' }}</span></td>
+          <td data-label="Créé le">{{ user.createdAt | date:'dd/MM/yyyy' }}</td>
+          <td data-label="Dernière connexion">{{ user.lastLoginAt ? (user.lastLoginAt | date:'dd/MM/yyyy HH:mm') : '—' }}</td>
+          <td data-label="Actions"><button type="button" [class.activate]="!user.isActive" [disabled]="updatingUserId === user.id || (user.isActive && isCurrentAdmin(user))" (click)="changeStatus(user)"><app-icon [name]="user.isActive ? 'shield' : 'plus'" [size]="15"></app-icon>{{ user.isActive ? 'Désactiver' : 'Activer' }}</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

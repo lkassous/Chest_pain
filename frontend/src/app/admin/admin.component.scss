@@ -1,0 +1,23 @@
+.admin-page { max-width: 72rem; margin: 0 auto; }
+.page-heading { display: flex; align-items: center; gap: 1rem; margin: .15rem 0 1.8rem; }
+.page-heading-icon { display: grid; width: 3.2rem; height: 3.2rem; flex: 0 0 auto; place-items: center; border: 1px solid #d9e8e8; border-radius: 1rem; background: linear-gradient(145deg, #eaf5f4, #fff); color: #19717b; box-shadow: 0 .4rem 1rem rgb(31 75 80 / 6%); }
+.eyebrow { margin: 0; color: #17717a; font-size: .73rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.page-heading h1 { margin: .15rem 0 .2rem; color: #173e45; font-size: clamp(1.7rem, 3vw, 2.25rem); letter-spacing: -.04em; }
+.page-heading > div > p:last-child { margin: 0; color: #718287; font-size: .9rem; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.stat-card { display: flex; min-height: 8.7rem; align-items: flex-start; gap: .9rem; padding: 1.15rem; border: 1px solid #e1eaea; border-radius: 1rem; background: #fff; box-shadow: 0 .5rem 1.5rem rgb(31 68 73 / 4%); transition: transform .15s ease, box-shadow .15s ease; }
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 .8rem 1.8rem rgb(31 68 73 / 8%); }
+.stat-icon { display: grid; width: 2.7rem; height: 2.7rem; flex: 0 0 auto; place-items: center; border-radius: .82rem; }
+.stat-card > div { display: grid; min-width: 0; gap: .55rem; }
+.stat-card > div > span { color: #708287; font-size: .78rem; font-weight: 650; line-height: 1.35; }
+.stat-card strong { color: #204a51; font-size: 1.85rem; line-height: 1; letter-spacing: -.04em; }
+.tone-blue .stat-icon { background: #edf2fc; color: #526ba0; }
+.tone-green .stat-icon { background: #edf7f0; color: #4c8a63; }
+.tone-teal .stat-icon { background: #e9f5f4; color: #287e82; }
+.tone-violet .stat-icon { background: #f3effa; color: #7b63a3; }
+.tone-amber .stat-icon { background: #fbf3e7; color: #9e7944; }
+.tone-cyan .stat-icon { background: #eaf5f7; color: #42818b; }
+.state { display: flex; align-items: center; gap: .45rem; color: #5a747a; }
+.error { color: #a33d35; }
+@media (max-width: 54rem) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .stats-grid { grid-template-columns: 1fr; gap: .7rem; } .stat-card { min-height: auto; align-items: center; } .page-heading { align-items: flex-start; gap: .7rem; } .page-heading-icon { width: 2.7rem; height: 2.7rem; } }

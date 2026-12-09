@@ -1,0 +1,6 @@
+@use './admin-users.component.scss';
+
+.audit-user { color: #506b70; font-size: .78rem; }
+.audit-user app-icon { flex: 0 0 auto; color: #789094; }
+.audit-action { display: inline-flex; padding: .3rem .55rem; border: 1px solid #dfeaea; border-radius: 2rem; background: #f4f9f9; color: #3b6f75; font-size: .72rem; font-weight: 700; }
+@media (max-width: 48rem) { .audit-user { align-items: flex-start; } }

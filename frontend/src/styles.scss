@@ -1,0 +1,40 @@
+@use './styles/chat-shell';
+@use './app/auth/auth-page';
+@use './styles/home';
+
+:root {
+  color-scheme: light;
+  --app-ink: #19383e;
+  --app-muted: #6d8084;
+  --app-teal: #176e78;
+  --app-teal-dark: #105860;
+  --app-border: #dce7e8;
+  --app-surface: #fff;
+  --app-page: #f3f7f7;
+  --app-radius: 1rem;
+  --app-shadow: 0 .7rem 2rem rgb(27 63 70 / 7%);
+}
+
+html, body { min-height: 100%; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 4% 0%, rgb(214 237 233 / 35%), transparent 32rem),
+    radial-gradient(ellipse at 100% 88%, rgb(221 238 235 / 28%), transparent 29rem),
+    var(--app-page);
+  color: var(--app-ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+button, input, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid rgb(29 121 133 / 35%); outline-offset: 2px; }
+::selection { background: #cce7e6; color: #17464d; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

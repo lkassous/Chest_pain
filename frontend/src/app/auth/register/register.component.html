@@ -1,0 +1,66 @@
+<main class="auth-page">
+  <div class="auth-layout register-layout">
+    <section class="auth-card" aria-labelledby="register-title">
+      <a class="auth-brand" routerLink="/login">
+        <span class="auth-brand-mark"><app-icon name="heart" [size]="24"></app-icon></span>
+        <span>Chest Pain Assistant</span>
+      </a>
+      <p class="eyebrow">Créer votre espace</p>
+      <h1 id="register-title">Un espace dédié à vos recherches</h1>
+      <p class="intro">Créez un compte pour conserver vos conversations et leurs sources.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="two-columns">
+          <div class="field">
+            <label for="firstName">Prénom</label>
+            <input id="firstName" autocomplete="given-name" formControlName="firstName" />
+            <p class="field-error" *ngIf="form.controls.firstName.touched && form.controls.firstName.invalid">Le prénom est requis.</p>
+          </div>
+          <div class="field">
+            <label for="lastName">Nom</label>
+            <input id="lastName" autocomplete="family-name" formControlName="lastName" />
+            <p class="field-error" *ngIf="form.controls.lastName.touched && form.controls.lastName.invalid">Le nom est requis.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Adresse email</label>
+          <input id="email" type="email" autocomplete="email" formControlName="email" />
+          <p class="field-error" *ngIf="form.controls.email.touched && form.controls.email.invalid">Saisissez une adresse email valide.</p>
+        </div>
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <input id="password" type="password" autocomplete="new-password" formControlName="password" />
+          <p class="field-help">8 caractères minimum avec majuscule, minuscule, chiffre et caractère spécial.</p>
+          <p class="field-error" *ngIf="form.controls.password.touched && form.controls.password.invalid">Le mot de passe ne respecte pas les critères demandés.</p>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirmer le mot de passe</label>
+          <input id="confirmPassword" type="password" autocomplete="new-password" formControlName="confirmPassword" />
+          <p class="field-error" *ngIf="form.controls.confirmPassword.touched && form.hasError('passwordMismatch')">Les mots de passe ne correspondent pas.</p>
+        </div>
+        <p class="form-error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+        <button class="auth-submit" type="submit" [disabled]="loading">
+          <span>{{ loading ? 'Création en cours…' : 'Créer mon compte' }}</span>
+          <app-icon *ngIf="!loading" name="plus" [size]="18"></app-icon>
+        </button>
+      </form>
+      <p class="auth-link">Vous avez déjà un compte&nbsp;? <a routerLink="/login">Se connecter</a></p>
+      <p class="auth-safety"><app-icon name="shield" [size]="15"></app-icon> Les comptes créés ici ont le rôle utilisateur.</p>
+    </section>
+
+    <aside class="auth-visual register-visual">
+      <img src="/images/chest-assessment-hero.png" alt="Mannequin thoracique dans un environnement de formation médicale" />
+      <div class="auth-visual-shade"></div>
+      <div class="auth-visual-content">
+        <p class="visual-kicker"><app-icon name="activity" [size]="17"></app-icon> Chest Pain Assistant</p>
+        <h2>Apprendre, rechercher et retrouver ses sources.</h2>
+        <p>Un espace documentaire conçu pour les infirmiers et les étudiants en sciences infirmières.</p>
+        <div class="visual-pills">
+          <span><app-icon name="message" [size]="16"></app-icon> Historique personnel</span>
+          <span><app-icon name="book" [size]="16"></app-icon> Sources accessibles</span>
+        </div>
+      </div>
+      <span class="visual-credit">Image pédagogique générée pour Chest Pain Assistant</span>
+    </aside>
+  </div>
+</main>

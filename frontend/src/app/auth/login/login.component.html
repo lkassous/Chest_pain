@@ -1,0 +1,48 @@
+<main class="auth-page">
+  <div class="auth-layout">
+    <section class="auth-card" aria-labelledby="login-title">
+      <a class="auth-brand" routerLink="/">
+        <span class="auth-brand-mark"><app-icon name="heart" [size]="24"></app-icon></span>
+        <span>Chest Pain Assistant</span>
+      </a>
+      <p class="eyebrow">Administration</p>
+      <h1 id="login-title">Espace administrateur</h1>
+      <p class="intro">Connectez-vous pour consulter les statistiques du projet.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label for="email">Adresse email</label>
+          <input id="email" type="email" autocomplete="email" formControlName="email" [attr.aria-invalid]="form.controls.email.invalid && form.controls.email.touched" />
+          <p class="field-error" *ngIf="form.controls.email.touched && form.controls.email.invalid">Saisissez une adresse email valide.</p>
+        </div>
+        <div class="field">
+          <div class="field-label-row"><label for="password">Mot de passe</label><app-icon name="shield" [size]="16"></app-icon></div>
+          <input id="password" type="password" autocomplete="current-password" formControlName="password" [attr.aria-invalid]="form.controls.password.invalid && form.controls.password.touched" />
+          <p class="field-error" *ngIf="form.controls.password.touched && form.controls.password.invalid">Le mot de passe est requis.</p>
+        </div>
+        <p class="form-error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+        <button class="auth-submit" type="submit" [disabled]="loading">
+          <span>{{ loading ? 'Connexion en cours…' : 'Se connecter' }}</span>
+          <app-icon *ngIf="!loading" name="logout" [size]="18"></app-icon>
+        </button>
+      </form>
+      <p class="auth-link"><a routerLink="/">Retour à l’accueil infirmier</a></p>
+      <p class="auth-safety"><app-icon name="shield" [size]="15"></app-icon> Les infirmiers utilisent l’espace documentaire sans créer de compte.</p>
+    </section>
+
+    <aside class="auth-visual">
+      <img src="/images/chest-assessment-training.png" alt="Démonstration d’auscultation sur un mannequin de formation médicale" />
+      <div class="auth-visual-shade"></div>
+      <div class="auth-visual-content">
+        <p class="visual-kicker"><app-icon name="chart" [size]="17"></app-icon> Administration du projet</p>
+        <h2>Un tableau de bord pour suivre l’activité documentaire.</h2>
+        <p>L’accès administrateur est réservé aux comptes autorisés.</p>
+        <div class="visual-pills">
+          <span><app-icon name="search" [size]="16"></app-icon> Recherche documentée</span>
+          <span><app-icon name="shield" [size]="16"></app-icon> Références consultables</span>
+        </div>
+      </div>
+      <span class="visual-credit">Image pédagogique générée pour Chest Pain Assistant</span>
+    </aside>
+  </div>
+</main>

@@ -1,0 +1,195 @@
+<div class="chat-shell">
+  <aside class="sidebar" [class.sidebar-open]="sidebarOpen" aria-label="Conversations">
+    <div class="sidebar-top">
+      <a class="sidebar-brand" routerLink="/" (click)="newConversation()">
+        <span class="brand-mark"><app-icon name="heart" [size]="24"></app-icon></span>
+        <span class="brand-copy">
+          <strong>Chest Pain Assistant</strong>
+          <small>Assistant documentaire</small>
+        </span>
+      </a>
+
+      <button class="mobile-close icon-button" type="button" aria-label="Fermer le menu" (click)="sidebarOpen = false">
+        <app-icon name="close"></app-icon>
+      </button>
+
+      <button class="new-conversation" type="button" (click)="newConversation()" [disabled]="sending">
+        <app-icon name="plus"></app-icon>
+        <span>Nouvelle conversation</span>
+      </button>
+    </div>
+
+    <section class="guest-sidebar-note" aria-label="Confidentialité de la session">
+      <app-icon name="shield" [size]="19"></app-icon>
+      <strong>Accès sans compte</strong>
+      <p>Vos échanges restent en mémoire dans cet onglet et ne sont pas enregistrés après sa fermeture.</p>
+    </section>
+
+    <footer class="sidebar-footer guest-sidebar-footer">
+      <a routerLink="/admin/login"><app-icon name="chart" [size]="17"></app-icon><span>Espace administrateur</span></a>
+      <a routerLink="/"><app-icon name="heart" [size]="17"></app-icon><span>Accueil</span></a>
+    </footer>
+  </aside>
+
+  <button *ngIf="sidebarOpen" class="sidebar-overlay" type="button" aria-label="Fermer le menu" (click)="sidebarOpen = false"></button>
+
+  <main class="chat-main">
+    <header class="chat-header">
+      <button class="menu-button icon-button" type="button" aria-label="Ouvrir le menu des conversations" (click)="sidebarOpen = true">
+        <app-icon name="menu" [size]="22"></app-icon>
+      </button>
+      <div class="header-brand">
+        <span class="header-brand-mark"><app-icon name="heart" [size]="20"></app-icon></span>
+        <span>Chest Pain Assistant</span>
+      </div>
+      <div class="header-actions">
+        <span class="mode-chip guest-mode-chip"><app-icon name="clock" [size]="15"></app-icon> Session temporaire</span>
+        <span *ngIf="isInternetSearchMode" class="mode-chip online-chip">
+          <span class="status-dot"></span>
+          Recherche médicale en ligne
+        </span>
+        <span *ngIf="isOfflineMode" class="mode-chip">
+          <app-icon name="book" [size]="15"></app-icon>
+          Corpus local
+        </span>
+        <span *ngIf="isDemoMode" class="mode-chip demo-chip">
+          <app-icon name="activity" [size]="15"></app-icon>
+          Démonstration
+        </span>
+        <button class="header-new" type="button" (click)="newConversation()" [disabled]="sending">
+          <app-icon name="plus" [size]="17"></app-icon>
+          <span>Nouveau chat</span>
+        </button>
+      </div>
+    </header>
+
+    <p *ngIf="isDemoMode" class="mode-banner" role="status">
+      <app-icon name="activity" [size]="17"></app-icon>
+      Mode démonstration — les réponses et sources sont simulées.
+    </p>
+    <p *ngIf="isOfflineMode" class="mode-banner" role="status">
+      <app-icon name="book" [size]="17"></app-icon>
+      Mode hors ligne — les réponses utilisent le modèle local et le corpus intégré.
+    </p>
+    <p class="medical-disclaimer">
+      <app-icon name="shield" [size]="15"></app-icon>
+      Assistant documentaire d’information et d’apprentissage. Il ne remplace pas l’évaluation clinique ni les protocoles locaux.
+    </p>
+    <p *ngIf="pageError" class="page-error" role="alert">{{ pageError }}</p>
+
+    <section #messageList class="message-list" aria-label="Messages de la conversation" aria-live="polite">
+      <section *ngIf="!activeConversationId" class="empty-state" aria-labelledby="welcome-title">
+        <div class="welcome-panel">
+          <div class="welcome-copy">
+            <p class="eyebrow"><app-icon name="activity" [size]="17"></app-icon> Espace documentaire infirmier</p>
+            <h1 id="welcome-title">Mieux comprendre la douleur thoracique, source après source.</h1>
+            <p>Explorez des informations documentaires issues de sources médicales, avec des références consultables pour approfondir vos recherches.</p>
+            <div class="welcome-tags">
+              <span><app-icon name="search" [size]="16"></app-icon> Recherche multi-sources</span>
+              <span><app-icon name="book" [size]="16"></app-icon> Citations vérifiables</span>
+            </div>
+          </div>
+          <figure class="welcome-image">
+            <img src="/images/chest-assessment-hero.png" alt="Mannequin thoracique utilisé pour la formation des équipes infirmières" fetchpriority="high" />
+            <figcaption><app-icon name="medical" [size]="16"></app-icon> Support pédagogique — évaluation thoracique</figcaption>
+          </figure>
+        </div>
+
+        <div class="example-section">
+          <div class="example-heading">
+            <span class="example-icon"><app-icon name="message" [size]="19"></app-icon></span>
+            <div>
+              <h2>Commencer une recherche</h2>
+              <p>Quelques exemples de questions documentaires</p>
+            </div>
+          </div>
+          <div class="example-questions">
+            <article class="example-card">
+              <span class="example-card-icon"><app-icon name="heart" [size]="19"></app-icon></span>
+              <p>Quels signes d’alerte sont décrits dans les sources sur la douleur thoracique&nbsp;?</p>
+            </article>
+            <article class="example-card">
+              <span class="example-card-icon"><app-icon name="activity" [size]="19"></app-icon></span>
+              <p>Quel est le rôle infirmier dans l’évaluation initiale&nbsp;?</p>
+            </article>
+            <article class="example-card">
+              <span class="example-card-icon"><app-icon name="book" [size]="19"></app-icon></span>
+              <p>Quels éléments recueillir lors de l’interrogatoire&nbsp;?</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div *ngFor="let message of messages; trackBy: trackMessage" class="message-row" [class.user-row]="message.role === 'USER'">
+        <article class="message-card" [class.user-message]="message.role === 'USER'" [class.assistant-message]="message.role === 'ASSISTANT'">
+          <p class="message-label">
+            <app-icon [name]="message.role === 'USER' ? 'user' : 'heart'" [size]="16"></app-icon>
+            {{ message.role === 'USER' ? 'Vous' : 'Assistant documentaire' }}
+          </p>
+
+          <ng-container *ngIf="message.role === 'USER'; else assistantContent">
+            <p class="message-text">{{ message.content }}</p>
+          </ng-container>
+
+          <ng-template #assistantContent>
+            <section *ngIf="message.isLoading" class="search-progress" role="status" aria-live="polite">
+              <div class="search-progress-heading">
+                <span class="search-spinner" aria-hidden="true"></span>
+                <p class="assistant-loading">{{ searchProgressMessage }}</p>
+              </div>
+              <div class="search-progress-track" aria-hidden="true"><span></span></div>
+              <p class="search-progress-copy">La recherche peut prendre quelques instants.</p>
+            </section>
+            <div *ngIf="message.errorMessage" class="assistant-error" role="alert">
+              <p>{{ message.errorMessage }}</p>
+              <button type="button" (click)="retryLastMessage()">Réessayer</button>
+            </div>
+
+            <ng-container *ngIf="!message.isLoading && !message.errorMessage">
+              <ng-container *ngIf="message.structuredResponse as response; else historicAssistant">
+                <section *ngIf="response.status === 'OUT_OF_SCOPE'" class="status-card">
+                  <h2>Question hors domaine</h2>
+                  <p>Cette question ne concerne pas le domaine de la douleur thoracique et de son évaluation.</p>
+                </section>
+
+                <section *ngIf="response.status === 'INSUFFICIENT_SOURCES'" class="status-card">
+                  <h2>Sources insuffisantes</h2>
+                  <p>Les sources disponibles sont insuffisantes pour fournir une réponse fiable.</p>
+                </section>
+
+                <ng-container *ngIf="response.status === 'ANSWERED'">
+                  <section><h2><app-icon name="book" [size]="17"></app-icon> Réponse</h2><p class="message-text">{{ response.answer }}</p></section>
+                  <section *ngIf="response.keyPoints.length" class="key-points"><h2><app-icon name="activity" [size]="17"></app-icon> Points importants</h2><ul><li *ngFor="let point of response.keyPoints">{{ point.text }}</li></ul></section>
+                  <section *ngIf="response.warning" class="warning"><h2>À garder en tête</h2><p>{{ response.warning }}</p></section>
+                </ng-container>
+              </ng-container>
+
+              <ng-template #historicAssistant><p class="message-text historic-text">{{ message.content }}</p></ng-template>
+
+              <section *ngIf="message.citations.length" class="citations" aria-label="Sources">
+                <h2><app-icon name="book" [size]="17"></app-icon> Sources consultables</h2>
+                <a *ngFor="let citation of message.citations" [href]="citation.url" target="_blank" rel="noopener noreferrer" class="citation-link">
+                  <span class="citation-source">{{ citation.sourceName || 'Source documentaire' }}<small *ngIf="isDemoMode">Démo</small></span>
+                  <span>{{ citation.title }}</span>
+                  <span class="citation-open">Ouvrir la source ↗</span>
+                </a>
+              </section>
+            </ng-container>
+          </ng-template>
+        </article>
+      </div>
+    </section>
+
+    <form class="chat-composer" (ngSubmit)="send()">
+      <label class="sr-only" for="chat-message">Votre question</label>
+      <div class="composer-field">
+        <textarea id="chat-message" name="message" [(ngModel)]="draft" (keydown.enter)="onEnter($event)" [disabled]="sending" maxlength="5000" rows="1" placeholder="Posez une question sur la douleur thoracique…"></textarea>
+        <span class="composer-hint">Entrée pour envoyer <span aria-hidden="true">·</span> Maj + Entrée pour une nouvelle ligne</span>
+      </div>
+      <button type="submit" [disabled]="sending || !draft.trim()">
+        <app-icon name="search" [size]="18"></app-icon>
+        <span>{{ sending ? 'Recherche…' : 'Envoyer' }}</span>
+      </button>
+    </form>
+  </main>
+</div>

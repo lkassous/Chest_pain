@@ -1,0 +1,16 @@
+<section class="admin-page" aria-labelledby="admin-title">
+  <div class="page-heading">
+    <span class="page-heading-icon"><app-icon name="chart" [size]="25"></app-icon></span>
+    <div><p class="eyebrow">Administration</p><h1 id="admin-title">Tableau de bord</h1><p>Vue d’ensemble de l’activité de la plateforme.</p></div>
+  </div>
+  <p *ngIf="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
+  <p *ngIf="!stats && !errorMessage" class="state"><app-icon name="clock" [size]="17"></app-icon> Chargement des statistiques…</p>
+  <div *ngIf="stats" class="stats-grid">
+    <article class="stat-card tone-blue"><span class="stat-icon"><app-icon name="users"></app-icon></span><div><span>Utilisateurs</span><strong>{{ stats.totalUsers }}</strong></div></article>
+    <article class="stat-card tone-green"><span class="stat-icon"><app-icon name="shield"></app-icon></span><div><span>Utilisateurs actifs</span><strong>{{ stats.activeUsers }}</strong></div></article>
+    <article class="stat-card tone-teal"><span class="stat-icon"><app-icon name="message"></app-icon></span><div><span>Conversations</span><strong>{{ stats.totalConversations }}</strong></div></article>
+    <article class="stat-card tone-violet"><span class="stat-icon"><app-icon name="activity"></app-icon></span><div><span>Questions</span><strong>{{ stats.totalQuestions }}</strong></div></article>
+    <article class="stat-card tone-amber"><span class="stat-icon"><app-icon name="clock"></app-icon></span><div><span>Conversations aujourd’hui</span><strong>{{ stats.conversationsToday }}</strong></div></article>
+    <article class="stat-card tone-cyan"><span class="stat-icon"><app-icon name="search"></app-icon></span><div><span>Questions aujourd’hui</span><strong>{{ stats.questionsToday }}</strong></div></article>
+  </div>
+</section>

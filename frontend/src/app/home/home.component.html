@@ -1,0 +1,65 @@
+<main class="home-page">
+  <header class="home-header">
+    <a class="home-brand" routerLink="/" aria-label="Chest Pain Assistant — accueil">
+      <span class="home-brand-mark"><app-icon name="heart" [size]="23"></app-icon></span>
+      <span>Chest Pain <strong>Assistant</strong></span>
+    </a>
+    <nav class="home-nav" aria-label="Navigation principale">
+      <a href="#approach">Notre approche</a>
+      <a class="home-admin-link" routerLink="/admin/login">
+        <app-icon name="shield" [size]="16"></app-icon>
+        Espace administrateur
+      </a>
+    </nav>
+  </header>
+
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-copy">
+      <p class="home-eyebrow"><app-icon name="medical" [size]="17"></app-icon> Ressource documentaire pour les soins infirmiers</p>
+      <h1 id="home-title">Mieux comprendre la douleur thoracique, <span>source après source.</span></h1>
+      <p class="home-intro">
+        Explorez des repères documentaires et des sources médicales pour accompagner l’apprentissage et la recherche infirmière.
+      </p>
+      <div class="home-actions">
+        <a class="home-primary-action" routerLink="/chat">
+          Accéder au chatbot <app-icon name="search" [size]="18"></app-icon>
+        </a>
+        <span class="home-no-account"><app-icon name="shield" [size]="15"></app-icon> Sans compte ni connexion</span>
+      </div>
+      <div class="home-trust-row" aria-label="Caractéristiques du service">
+        <span><app-icon name="book" [size]="17"></app-icon> Sources consultables</span>
+        <span><app-icon name="clock" [size]="17"></app-icon> Session temporaire</span>
+      </div>
+    </div>
+
+    <div class="home-visual">
+      <img src="/images/chest-assessment-hero.png" alt="Mannequin de formation pour l’apprentissage de l’évaluation thoracique" fetchpriority="high" />
+      <div class="home-visual-shade"></div>
+      <div class="home-visual-note">
+        <span class="home-note-icon"><app-icon name="activity" [size]="20"></app-icon></span>
+        <span><strong>Un outil d’information</strong><small>Pour apprendre, explorer et consulter les références.</small></span>
+      </div>
+      <span class="home-image-credit">Illustration pédagogique</span>
+    </div>
+  </section>
+
+  <section id="approach" class="home-approach" aria-label="Principes d’utilisation">
+    <article class="approach-card">
+      <span class="approach-icon"><app-icon name="search" [size]="20"></app-icon></span>
+      <div><h2>Explorer les connaissances</h2><p>Posez une question documentaire sur l’évaluation de la douleur thoracique.</p></div>
+    </article>
+    <article class="approach-card">
+      <span class="approach-icon"><app-icon name="book" [size]="20"></app-icon></span>
+      <div><h2>Consulter les sources</h2><p>Les références affichées permettent de poursuivre la lecture et la vérification.</p></div>
+    </article>
+    <article class="approach-card">
+      <span class="approach-icon"><app-icon name="shield" [size]="20"></app-icon></span>
+      <div><h2>Garder un cadre sûr</h2><p>Les échanges ne sont pas conservés après la fermeture de la session.</p></div>
+    </article>
+  </section>
+
+  <footer class="home-disclaimer">
+    <app-icon name="shield" [size]="16"></app-icon>
+    <p>Outil documentaire d’information et d’apprentissage. Il ne pose pas de diagnostic et ne remplace pas l’évaluation clinique, les protocoles locaux ou le jugement professionnel.</p>
+  </footer>
+</main>

@@ -1,0 +1,21 @@
+<section class="admin-page" aria-labelledby="audit-title">
+  <div class="page-heading">
+    <span class="page-heading-icon"><app-icon name="shield" [size]="25"></app-icon></span>
+    <div><p class="eyebrow">Administration</p><h1 id="audit-title">Journal d’audit</h1><p>Les 100 actions les plus récentes sur les comptes et les conversations.</p></div>
+  </div>
+  <p *ngIf="loading" class="state"><app-icon name="clock" [size]="17"></app-icon> Chargement du journal…</p>
+  <p *ngIf="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
+  <div *ngIf="!loading" class="table-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Entité</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let log of logs">
+          <td data-label="Date">{{ log.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td data-label="Utilisateur"><span class="audit-user"><app-icon name="user" [size]="16"></app-icon>{{ log.user ? (log.user.firstName + ' ' + log.user.lastName + ' · ' + log.user.email) : 'Système' }}</span></td>
+          <td data-label="Action"><span class="audit-action">{{ actionLabel(log.action) }}</span></td>
+          <td data-label="Entité">{{ log.entity || '—' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

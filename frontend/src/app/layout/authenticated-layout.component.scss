@@ -1,0 +1,46 @@
+.app-shell { min-height: 100svh; background: radial-gradient(ellipse at 0 0, rgb(211 237 234 / 55%), transparent 34rem), linear-gradient(145deg, #f5f9f8, #edf4f3 65%, #f9fbfb); color: #19383e; }
+.app-header {
+  display: flex;
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  min-height: 4.7rem;
+  align-items: center;
+  gap: clamp(.9rem, 2vw, 2rem);
+  padding: .65rem clamp(1rem, 4vw, 4rem);
+  border-bottom: 1px solid #e0e9e9;
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 .25rem 1rem rgb(29 63 70 / 4%);
+  backdrop-filter: blur(14px);
+}
+.brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .6rem; color: #1a4b52; font-size: .92rem; font-weight: 800; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+.brand-mark { display: grid; width: 2.35rem; height: 2.35rem; place-items: center; border-radius: .75rem; background: linear-gradient(145deg, #1a8991, #115e68); color: #fff; box-shadow: 0 .4rem .85rem rgb(20 103 112 / 17%); }
+nav { display: flex; min-width: 0; align-items: center; gap: .25rem; }
+nav a { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem .66rem; border: 1px solid transparent; border-radius: .62rem; color: #5a7075; font-size: .8rem; font-weight: 650; text-decoration: none; white-space: nowrap; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+nav a app-icon { color: #809397; }
+nav a:hover { background: #f2f7f7; color: #145f68; }
+nav a.active { border-color: #dbeaea; background: #eaf4f4; color: #105f68; }
+nav a.active app-icon { color: #176e78; }
+.user-menu { display: flex; align-items: center; gap: .55rem; margin-left: auto; color: #52676d; font-size: .8rem; }
+.user-avatar { display: grid; width: 2rem; height: 2rem; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #d9eeee; color: #12646e; font-size: .68rem; font-weight: 800; text-transform: uppercase; }
+.user-name { max-width: 10rem; overflow: hidden; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.user-menu button { display: inline-flex; align-items: center; gap: .4rem; padding: .48rem .62rem; border: 1px solid #e0e8e9; border-radius: .55rem; background: #fff; color: #557075; cursor: pointer; font: inherit; font-size: .75rem; font-weight: 650; transition: background .15s ease, color .15s ease; }
+.user-menu button:hover { background: #fff2f0; color: #9b443c; }
+.app-content { width: min(100%, 78rem); margin: 0 auto; padding: clamp(1.25rem, 3.4vw, 3rem); }
+
+@media (max-width: 64rem) {
+  .app-header { flex-wrap: wrap; gap: .55rem 1rem; padding: .7rem 1rem; }
+  nav { order: 3; width: 100%; overflow-x: auto; padding-bottom: .08rem; }
+  .user-menu { margin-left: auto; }
+}
+@media (max-width: 36rem) {
+  .brand { font-size: .82rem; }
+  .brand-mark { width: 2rem; height: 2rem; }
+  .user-menu { gap: .35rem; }
+  .user-name { display: none; }
+  .user-menu button { padding: .45rem; }
+  .user-menu button span { display: none; }
+  nav a { padding: .5rem .55rem; font-size: .75rem; }
+  nav a app-icon { width: 15px; }
+  .app-content { padding: 1.1rem .9rem 2rem; }
+}
